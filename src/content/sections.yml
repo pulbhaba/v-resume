@@ -1,18 +1,46 @@
-- id: summary
-  title: Professional Summary
-  component: CvSection
-- id: experience
-  title: Professional Experience
-  component: Experience
-- id: education
-  title: Education
-  component: Education
-- id: skills
-  title: Skills
-  component: Skills
-- id: achievements
-  title: Achievements
-  component: Achievements
-- id: references
-  title: References
-  component: References
+layout: professional
+templates:
+  classic:
+    - id: summary
+      title: Professional Summary
+      component: CvSection
+    - id: experience
+      title: Professional Experience
+      component: Experience
+    - id: education
+      title: Education
+      component: Education
+    - id: skills
+      title: Skills
+      component: Skills
+    - id: achievements
+      title: Achievements
+      component: Achievements
+    - id: references
+      title: References
+      component: References
+  professional:
+    header:
+      - id: summary
+        title: Professional Summary
+        component: CvSection
+    left:
+      - id: contact
+        title: Contact
+        component: CvContact
+      - id: skills
+        title: Skills
+        component: Skills
+    right:
+      - id: experience
+        title: Professional Experience
+        component: Experience
+      - id: education
+        title: Education
+        component: Education
+      - id: achievements
+        title: Achievements
+        component: Achievements
+      - id: references
+        title: References
+        component: References

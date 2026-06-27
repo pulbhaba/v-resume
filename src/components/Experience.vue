@@ -13,6 +13,6 @@ defineProps({
 
 <style>
 .experience-section .prose h3 {
-  @apply flex justify-between items-baseline flex-wrap;
+  @apply flex justify-between items-baseline flex-wrap text-sm;
 }
 </style>

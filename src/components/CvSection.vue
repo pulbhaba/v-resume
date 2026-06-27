@@ -1,7 +1,7 @@
 <template>
-  <section class="mb-6 break-inside-avoid">
-    <h2 class="text-xl font-bold uppercase border-b border-gray-300 mb-2 pb-1">{{ title }}</h2>
-    <div class="prose max-w-none text-sm leading-relaxed" v-html="htmlContent"></div>
+  <section class="mb-4 break-inside-avoid">
+    <h2 class="text-base font-bold uppercase border-b border-gray-300 mb-1 pb-1">{{ title }}</h2>
+    <div class="prose max-w-none text-xs leading-relaxed" v-html="htmlContent"></div>
   </section>
 </template>
 
