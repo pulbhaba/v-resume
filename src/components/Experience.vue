@@ -12,6 +12,8 @@ defineProps({
 </script>
 
 <style>
+@reference "tailwindcss";
+
 .experience-section .prose h3 {
   @apply flex justify-between items-baseline flex-wrap text-sm;
 }

@@ -80,15 +80,15 @@ import References from './components/References.vue'
 import CvContact from './components/CvContact.vue'
 
 // Import content
-import headerData from './content/header.yml'
-import contactData from './content/contact.yml'
-import sectionsConfig from './content/sections.yml'
-import summaryMd from './content/summary.md'
-import experienceMd from './content/experience.md'
-import educationMd from './content/education.md'
-import skillsYaml from './content/skills.yml'
-import achievementsMd from './content/achievements.md'
-import referencesMd from './content/references.md'
+import headerData from '@data/header.yml'
+import contactData from '@data/contact.yml'
+import sectionsConfig from '@data/sections.yml'
+import summaryMd from '@data/summary.md'
+import experienceMd from '@data/experience.md'
+import educationMd from '@data/education.md'
+import skillsYaml from '@data/skills.yml'
+import achievementsMd from '@data/achievements.md'
+import referencesMd from '@data/references.md'
 
 const contentMap: Record<string, any> = {
   summary: summaryMd,
