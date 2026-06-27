@@ -1,0 +1,18 @@
+- id: summary
+  title: Professional Summary
+  component: CvSection
+- id: experience
+  title: Professional Experience
+  component: Experience
+- id: education
+  title: Education
+  component: Education
+- id: skills
+  title: Skills
+  component: Skills
+- id: achievements
+  title: Achievements
+  component: Achievements
+- id: references
+  title: References
+  component: References

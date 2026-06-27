@@ -1,0 +1,6 @@
+- category: Languages
+  items: [JavaScript, TypeScript, Python, SQL, HTML, CSS]
+- category: Frameworks
+  items: [Vue 3, Node.js, Express, Tailwind CSS, React]
+- category: Tools
+  items: [Git, Docker, AWS, Jenkins, Vite, Playwright]
