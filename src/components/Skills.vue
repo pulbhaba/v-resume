@@ -10,15 +10,20 @@
   </section>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
+
+interface SkillGroup {
+  category: string;
+  items: string[];
+}
 
 const props = defineProps({
   title: String,
   content: [String, Array]
 })
 
-const skills = computed(() => {
-  return Array.isArray(props.content) ? props.content : []
+const skills = computed<SkillGroup[]>(() => {
+  return Array.isArray(props.content) ? props.content as SkillGroup[] : []
 })
 </script>

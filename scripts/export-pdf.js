@@ -28,7 +28,7 @@ async function exportPDF() {
         connected = true;
         console.log(`Connected to ${url}`);
         break;
-      } catch (e) {
+      } catch {
         console.log(`Port ${port} not available or timed out.`);
       }
     }

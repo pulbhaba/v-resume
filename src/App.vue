@@ -13,8 +13,7 @@
   </CvLayout>
 </template>
 
-<script setup>
-import { computed } from 'vue'
+<script setup lang="ts">
 import CvLayout from './layouts/CvLayout.vue'
 import CvHeader from './components/CvHeader.vue'
 import CvContact from './components/CvContact.vue'
@@ -36,7 +35,7 @@ import skillsYaml from './content/skills.yml'
 import achievementsMd from './content/achievements.md'
 import referencesMd from './content/references.md'
 
-const contentMap = {
+const contentMap: Record<string, any> = {
   summary: summaryMd,
   experience: experienceMd,
   education: educationMd,
@@ -45,7 +44,7 @@ const contentMap = {
   references: referencesMd
 }
 
-const componentMap = {
+const componentMap: Record<string, any> = {
   CvSection,
   Experience,
   Education,
@@ -54,6 +53,6 @@ const componentMap = {
   References
 }
 
-const getComponent = (name) => componentMap[name] || CvSection
-const getContent = (id) => contentMap[id] || ''
+const getComponent = (name: string) => componentMap[name] || CvSection
+const getContent = (id: string) => contentMap[id] || ''
 </script>

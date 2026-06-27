@@ -2,7 +2,7 @@
   <CvSection :title="title" :content="content" />
 </template>
 
-<script setup>
+<script setup lang="ts">
 import CvSection from './CvSection.vue'
 
 defineProps({

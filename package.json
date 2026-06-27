@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vue-tsc && vite build",
     "preview": "vite preview",
+    "lint": "eslint . --fix",
     "export:pdf": "node scripts/export-pdf.js"
   },
   "dependencies": {
@@ -15,16 +16,25 @@
   "devDependencies": {
     "@modyfi/vite-plugin-yaml": "^1.1.1",
     "@tailwindcss/vite": "^4.3.2",
+    "@tsconfig/node22": "^22.0.5",
+    "@types/node": "^26.1.1",
     "@vitejs/plugin-vue": "^6.0.7",
+    "@vue/eslint-config-prettier": "^10.2.0",
+    "@vue/eslint-config-typescript": "^14.9.0",
     "autoprefixer": "^10.5.2",
+    "eslint": "^10.6.0",
+    "eslint-plugin-vue": "^10.9.2",
     "js-yaml": "^5.2.1",
     "marked": "^18.0.6",
     "playwright": "^1.61.1",
     "postcss": "^8.5.16",
+    "prettier": "^3.9.5",
     "tailwindcss": "^4.3.2",
+    "typescript": "^5.5.4",
     "vite": "^8.0.16",
     "vite-plugin-string": "^1.2.3",
-    "vite-plugin-vue-devtools": "^8.1.2"
+    "vite-plugin-vue-devtools": "^8.1.2",
+    "vue-tsc": "^2.0.29"
   },
   "engines": {
     "node": "^22.18.0 || >=24.12.0"
