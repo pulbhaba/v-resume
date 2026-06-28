@@ -2,13 +2,12 @@
 
 declare module '*.vue' {
   import type { DefineComponent } from 'vue'
-  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
-  const component: DefineComponent<{}, {}, any>
+  const component: DefineComponent<object, object, unknown>
   export default component
 }
 
 declare module '*.yml' {
-  const content: any
+  const content: Record<string, unknown>
   export default content
 }
 

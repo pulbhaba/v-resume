@@ -12,7 +12,7 @@ const dataFallbackPlugin = () => {
   return {
     name: 'data-fallback',
     enforce: 'pre',
-    resolveId(source, importer) {
+    resolveId(source) {
       if (source.startsWith('@data/')) {
         const dataDir = fileURLToPath(new URL('./data', import.meta.url))
         const fileName = source.replace('@data/', '')

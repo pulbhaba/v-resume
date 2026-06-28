@@ -1,7 +1,7 @@
 <template>
   <CvLayout>
     <CvHeader :data="headerData" />
-    <div v-if="currentLayoutName === 'classic'">
+    <div v-if="currentLayoutName === 'classic' && Array.isArray(currentLayout)">
       <div class="mb-4 no-print flex justify-end">
         <button 
           @click="toggleLayout" 
@@ -20,7 +20,7 @@
       />
     </div>
 
-    <div v-else-if="currentLayoutName === 'professional'" class="text-sm">
+    <div v-else-if="currentLayoutName === 'professional' && isTemplateStructure(currentLayout)" class="text-sm">
       <div class="mb-4 no-print flex justify-end">
         <button 
           @click="toggleLayout" 
@@ -90,7 +90,7 @@ import skillsYaml from '@data/skills.yml'
 import achievementsMd from '@data/achievements.md'
 import referencesMd from '@data/references.md'
 
-const contentMap: Record<string, any> = {
+const contentMap: Record<string, string | Record<string, unknown>> = {
   summary: summaryMd,
   experience: experienceMd,
   education: educationMd,
@@ -100,7 +100,9 @@ const contentMap: Record<string, any> = {
   contact: contactData
 }
 
-const componentMap: Record<string, any> = {
+import type { Component } from 'vue'
+
+const componentMap: Record<string, Component> = {
   CvSection,
   Experience,
   Education,
@@ -110,13 +112,34 @@ const componentMap: Record<string, any> = {
   CvContact
 }
 
-const currentLayoutName = ref(sectionsConfig.layout || 'classic')
-const currentLayout = computed(() => sectionsConfig.templates[currentLayoutName.value])
+interface SectionConfig {
+  id: string;
+  title: string;
+  component: string;
+}
+
+interface TemplateStructure {
+  header?: SectionConfig[];
+  left?: SectionConfig[];
+  right?: SectionConfig[];
+}
+
+interface LayoutConfig {
+  layout: string;
+  templates: Record<string, SectionConfig[] | TemplateStructure>;
+}
+
+const currentLayoutName = ref<string>((sectionsConfig as unknown as LayoutConfig).layout || 'classic')
+const currentLayout = computed(() => (sectionsConfig as unknown as LayoutConfig).templates[currentLayoutName.value])
+
+const isTemplateStructure = (layout: SectionConfig[] | TemplateStructure): layout is TemplateStructure => {
+  return !Array.isArray(layout)
+}
 
 const toggleLayout = () => {
   currentLayoutName.value = currentLayoutName.value === 'classic' ? 'professional' : 'classic'
 }
 
 const getComponent = (name: string) => componentMap[name] || CvSection
-const getContent = (id: string) => contentMap[id] || ''
+const getContent = (id: string): string | Record<string, unknown> => contentMap[id] || ''
 </script>
