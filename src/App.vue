@@ -17,6 +17,7 @@
         :is="getComponent(section.component)"
         :title="section.title"
         :content="getContent(section.id)"
+        :data="getContent(section.id)"
       />
     </div>
 
@@ -85,7 +86,7 @@ import contactData from '@data/contact.yml'
 import sectionsConfig from '@data/sections.yml'
 import summaryMd from '@data/summary.md'
 import experienceYaml from '@data/experience.yml'
-import educationMd from '@data/education.md'
+import educationYaml from '@data/education.yml'
 import skillsYaml from '@data/skills.yml'
 import achievementsMd from '@data/achievements.md'
 import referencesMd from '@data/references.md'
@@ -93,7 +94,7 @@ import referencesMd from '@data/references.md'
 const contentMap: Record<string, string | Record<string, unknown>> = {
   summary: summaryMd,
   experience: experienceYaml,
-  education: educationMd,
+  education: educationYaml,
   skills: skillsYaml,
   achievements: achievementsMd,
   references: referencesMd,
