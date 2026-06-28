@@ -43,3 +43,7 @@ cache
 output
 npm-cache
 *.iml
+
+# Data files
+data/*
+!data/*.example.*
