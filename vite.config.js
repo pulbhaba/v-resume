@@ -19,6 +19,7 @@ const dataFallbackPlugin = () => {
         const filePath = path.resolve(dataDir, fileName)
 
         if (!fs.existsSync(filePath)) {
+          this.addWatchFile(filePath)
           const ext = path.extname(fileName)
           const baseName = fileName.slice(0, -ext.length)
           const examplePath = path.resolve(dataDir, `${baseName}.example${ext}`)
