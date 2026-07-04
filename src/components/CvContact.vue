@@ -2,44 +2,16 @@
   <section v-if="isColumn" class="mb-4 break-inside-avoid">
     <h2 v-if="title" class="text-base font-bold uppercase border-b border-gray-300 mb-1 pb-1">{{ title }}</h2>
     <div class="flex flex-col gap-y-1 text-xs text-gray-700">
-      <div v-if="data.email" class="flex items-center gap-1">
-        <span class="font-bold">Email:</span> {{ data.email }}
-      </div>
-      <div v-if="data.phone" class="flex items-center gap-1">
-        <span class="font-bold">Phone:</span> {{ data.phone }}
-      </div>
-      <div v-if="data.location" class="flex items-center gap-1">
-        <span class="font-bold">Location:</span> {{ data.location }}
-      </div>
-      <div v-if="data.linkedin" class="flex items-center gap-1">
-        <span class="font-bold">LinkedIn:</span> {{ data.linkedin }}
-      </div>
-      <div v-if="data.github" class="flex items-center gap-1">
-        <span class="font-bold">GitHub:</span> {{ data.github }}
-      </div>
-      <div v-if="data.website" class="flex items-center gap-1">
-        <span class="font-bold">Website:</span> {{ data.website }}
+      <div v-for="item in data.items" :key="item.label" class="flex items-center gap-1">
+        <span v-if="item.label" class="font-bold" :class="{ 'min-w-[4.5rem]': data.align }">{{ item.label }}:</span>
+        <span>{{ item.value }}</span>
       </div>
     </div>
   </section>
   <div v-else class="flex flex-wrap gap-x-6 gap-y-2 text-sm mb-6 text-gray-700">
-    <div v-if="data.email" class="flex items-center gap-1">
-      <span class="font-bold">Email:</span> {{ data.email }}
-    </div>
-    <div v-if="data.phone" class="flex items-center gap-1">
-      <span class="font-bold">Phone:</span> {{ data.phone }}
-    </div>
-    <div v-if="data.location" class="flex items-center gap-1">
-      <span class="font-bold">Location:</span> {{ data.location }}
-    </div>
-    <div v-if="data.linkedin" class="flex items-center gap-1">
-      <span class="font-bold">LinkedIn:</span> {{ data.linkedin }}
-    </div>
-    <div v-if="data.github" class="flex items-center gap-1">
-      <span class="font-bold">GitHub:</span> {{ data.github }}
-    </div>
-    <div v-if="data.website" class="flex items-center gap-1">
-      <span class="font-bold">Website:</span> {{ data.website }}
+    <div v-for="item in data.items" :key="item.label" class="flex items-center gap-1">
+      <span v-if="item.label" class="font-bold">{{ item.label }}:</span>
+      <span>{{ item.value }}</span>
     </div>
   </div>
 </template>

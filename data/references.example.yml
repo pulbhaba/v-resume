@@ -1,0 +1,8 @@
+- name: Jane Smith
+  position: CTO at TechCorp
+  email: jane.smith@techcorp.com
+  phone: upon request
+
+- name: Robert Johnson
+  position: Engineering Manager at StartupInc
+  email: r.johnson@startupinc.com

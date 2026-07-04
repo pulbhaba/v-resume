@@ -1,12 +1,21 @@
 <template>
-  <CvSection :title="title" :content="content" />
+  <section class="mb-4 break-inside-avoid references-section">
+    <h2 class="text-base font-bold uppercase border-b border-gray-300 mb-2 pb-1">{{ title }}</h2>
+    <div class="space-y-2">
+      <ReferenceItemComponent
+        v-for="(item, index) in data"
+        :key="index"
+        :item="item"
+      />
+    </div>
+  </section>
 </template>
 
 <script setup lang="ts">
-import CvSection from './CvSection.vue'
+import ReferenceItemComponent, { type ReferenceItem } from './ReferenceItem.vue'
 
-defineProps({
-  title: String,
-  content: String
-})
+defineProps<{
+  title?: string
+  data?: ReferenceItem[]
+}>()
 </script>
