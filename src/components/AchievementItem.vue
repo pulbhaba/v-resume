@@ -1,11 +1,11 @@
 <template>
   <div class="achievement-item">
-    <div class="flex justify-between items-baseline flex-wrap mb-1">
-      <div class="flex items-baseline gap-2">
-        <span class="text-sm font-bold text-gray-900">{{ item.name }}</span>
-        <span class="text-xs text-gray-600">{{ item.institution }}</span>
+    <div class="mb-1">
+      <div class="text-sm font-bold text-gray-900">{{ item.name }}</div>
+      <div class="flex justify-between items-baseline flex-wrap">
+        <div class="text-xs text-gray-600">{{ item.institution }}</div>
+        <span class="text-xs text-gray-500 font-medium">{{ item.period }}</span>
       </div>
-      <span class="text-xs text-gray-500 font-medium">{{ item.period }}</span>
     </div>
     
     <ul v-if="item.achievements && item.achievements.length" class="list-disc list-outside ml-4 space-y-0.5 mb-2">
