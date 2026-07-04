@@ -1,0 +1,15 @@
+- name: Speaker at VueConf 2022
+  institution: VueConf
+  period: 2022
+  achievements:
+    - Delivered a keynote on "Scaling Vue 3 Applications".
+
+- name: Open-source contributor
+  institution: Various Projects
+  period: 2020 - Present
+  achievements:
+    - Contributed to several popular JavaScript libraries.
+
+- name: AWS Certified Solutions Architect – Associate
+  institution: Amazon Web Services
+  period: 2021

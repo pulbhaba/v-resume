@@ -88,7 +88,7 @@ import summaryMd from '@data/summary.md'
 import experienceYaml from '@data/experience.yml'
 import educationYaml from '@data/education.yml'
 import skillsYaml from '@data/skills.yml'
-import achievementsMd from '@data/achievements.md'
+import achievementsYaml from '@data/achievements.yml'
 import referencesMd from '@data/references.md'
 
 const contentMap: Record<string, string | Record<string, unknown>> = {
@@ -96,7 +96,7 @@ const contentMap: Record<string, string | Record<string, unknown>> = {
   experience: experienceYaml,
   education: educationYaml,
   skills: skillsYaml,
-  achievements: achievementsMd,
+  achievements: achievementsYaml,
   references: referencesMd,
   contact: contactData
 }
