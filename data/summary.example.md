@@ -1,1 +1,0 @@
-Results-driven Senior Software Engineer with over 8 years of experience in building scalable web applications. Expert in Vue.js, Node.js, and cloud architecture. Proven track record of leading teams and delivering high-quality software solutions.

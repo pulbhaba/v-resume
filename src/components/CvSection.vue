@@ -9,13 +9,19 @@
 import { computed } from 'vue'
 import { marked } from 'marked'
 
-const props = defineProps({
-  title: String,
-  content: {
-    type: String,
-    default: ''
-  }
-})
+interface CvSectionContent {
+  text?: string;
+}
 
-const htmlContent = computed(() => marked(props.content))
+const props = defineProps<{
+  title?: string;
+  content?: string | CvSectionContent;
+}>()
+
+const htmlContent = computed(() => {
+  const text = typeof props.content === 'object' && props.content !== null && 'text' in props.content 
+    ? props.content.text 
+    : props.content
+  return marked(text?.toString() || '')
+})
 </script>

@@ -24,7 +24,7 @@ See [Vite Configuration Reference](https://vite.dev/config/).
 ### Content and Layout
 
 - **Content**: All resume content is located in the `data/` directory at the project root. 
-- **Example Data**: The project comes with example content files named `*.example.yml` and `*.example.md`.
+- **Example Data**: The project comes with example content files named `*.example.yml`.
 - **Custom Data**: To use your own data, create files without the `.example` suffix (e.g., `contact.yml` instead of `contact.example.yml`) in the `data/` directory. The application will automatically prioritize your custom files over the example ones.
 - **Layout**: You can switch between `classic` and `professional` layouts by changing the `layout` key in `data/sections.yml` (or `data/sections.example.yml` if you haven't created your own yet). 
 - **Dynamic Switch**: When running in development mode, you'll see a button to toggle between layouts in the browser (this button won't appear on the printed PDF).

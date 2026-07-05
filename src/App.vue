@@ -84,7 +84,7 @@ import CvContact from './components/CvContact.vue'
 import headerData from '@data/header.yml'
 import contactData from '@data/contact.yml'
 import sectionsConfig from '@data/sections.yml'
-import summaryMd from '@data/summary.md'
+import summaryYaml from '@data/summary.yml'
 import experienceYaml from '@data/experience.yml'
 import educationYaml from '@data/education.yml'
 import skillsYaml from '@data/skills.yml'
@@ -92,7 +92,7 @@ import achievementsYaml from '@data/achievements.yml'
 import referencesYaml from '@data/references.yml'
 
 const contentMap: Record<string, string | Record<string, unknown>> = {
-  summary: summaryMd,
+  summary: summaryYaml,
   experience: experienceYaml,
   education: educationYaml,
   skills: skillsYaml,

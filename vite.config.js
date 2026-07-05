@@ -2,7 +2,6 @@ import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
-import string from 'vite-plugin-string'
 import tailwindcss from '@tailwindcss/vite'
 import ViteYaml from '@modyfi/vite-plugin-yaml'
 import fs from 'node:fs'
@@ -42,12 +41,7 @@ export default defineConfig({
     vue(),
     vueDevTools(),
     tailwindcss(),
-    ViteYaml(),
-    string({
-      include: [
-        '**/*.md'
-      ]
-    })
+    ViteYaml()
   ],
   resolve: {
     alias: {
