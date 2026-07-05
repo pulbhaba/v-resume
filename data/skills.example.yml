@@ -1,6 +1,23 @@
-- category: Languages
-  items: [JavaScript, TypeScript, Python, SQL, HTML, CSS]
+- category: Programming languages
+  items:
+    - name: Python
+      level: 7/10
+    - name: C
+      level: 7/10
+    - name: C++
+      level: 4/10
+    - name: java
+      level: 4/10
 - category: Frameworks
   items: [Vue 3, Node.js, Express, Tailwind CSS, React]
 - category: Tools
   items: [Git, Docker, AWS, Jenkins, Vite, Playwright]
+- category: Soft Skills
+  items: Fast adapter to any environment, codebase and require minimum guidance
+- category: DBMS Technologies
+  items: [MySQL, SQL Server, Gremlin, RDF]
+- category: Other
+  items:
+   - name: Deadline oriented development
+   - name: Ability to work under pressure
+   - name: Familiarity with GIT / Jira / ClearCase / SVN / Confluence / Linux
