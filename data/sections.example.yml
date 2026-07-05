@@ -44,3 +44,25 @@ templates:
       - id: references
         title: References
         component: References
+  ats:
+    - id: header
+      title: ""
+      component: CvHeader
+    - id: contact
+      title: ""
+      component: CvContact
+    - id: summary
+      title: Professional Summary
+      component: CvSection
+    - id: experience
+      title: Work Experience
+      component: Experience
+    - id: education
+      title: Education
+      component: Education
+    - id: skills
+      title: Core Competencies
+      component: Skills
+    - id: achievements
+      title: Key Achievements
+      component: Achievements
