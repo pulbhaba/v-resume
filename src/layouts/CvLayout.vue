@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen bg-gray-50 py-8 px-4 sm:px-6 lg:px-8 print:p-0 print:bg-white">
-    <div class="max-w-[210mm] mx-auto bg-white shadow-lg p-[15mm] sm:p-[20mm] print:shadow-none print:p-[10mm] min-h-[297mm]">
+    <div class="cv-container max-w-[210mm] mx-auto bg-white shadow-lg p-[15mm] sm:p-[20mm] print:shadow-none print:p-0 min-h-[297mm]">
       <slot></slot>
     </div>
     
@@ -20,3 +20,18 @@ const printCV = () => {
   window.print()
 }
 </script>
+
+<style>
+@media print {
+  body {
+    background-color: white !important;
+  }
+  
+  .cv-container {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    min-height: auto;
+  }
+}
+</style>

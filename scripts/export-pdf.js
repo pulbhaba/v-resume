@@ -45,12 +45,7 @@ async function exportPDF() {
       path: pdfPath,
       format: 'A4',
       printBackground: true,
-      margin: {
-        top: '0mm',
-        right: '0mm',
-        bottom: '0mm',
-        left: '0mm',
-      },
+      preferCSSPageSize: true,
     });
 
     console.log(`PDF exported successfully to ${pdfPath}`);

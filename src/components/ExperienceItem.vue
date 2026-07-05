@@ -1,5 +1,5 @@
 <template>
-  <div class="experience-item">
+  <div class="experience-item break-inside-avoid">
     <div class="flex justify-between items-baseline flex-wrap mb-1">
       <div class="flex items-baseline gap-2">
         <span class="text-sm font-bold text-gray-900">{{ item.role }}</span>
@@ -38,7 +38,4 @@ defineProps<{
 </script>
 
 <style scoped>
-.experience-item {
-  page-break-inside: avoid;
-}
 </style>

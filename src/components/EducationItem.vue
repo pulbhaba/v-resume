@@ -1,5 +1,5 @@
 <template>
-  <div class="education-item">
+  <div class="education-item break-inside-avoid">
     <div class="flex justify-between items-baseline flex-wrap">
       <span class="text-sm font-bold text-gray-900">{{ item.school }}</span>
       <span class="text-xs text-gray-500 font-medium">{{ item.period }}</span>
@@ -31,7 +31,4 @@ defineProps<{
 </script>
 
 <style scoped>
-.education-item {
-  page-break-inside: avoid;
-}
 </style>
