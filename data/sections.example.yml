@@ -1,6 +1,15 @@
 layout: professional
 templates:
   classic:
+    - id: header
+      title: ""
+      component: CvHeader
+    - id: contact
+      title: ""
+      component: CvContact
+      fontSize: text-xs
+      props:
+        isWide: true
     - id: summary
       title: Professional Summary
       component: CvSection
@@ -51,6 +60,9 @@ templates:
     - id: contact
       title: ""
       component: CvContact
+      fontSize: text-xs
+      props:
+        isWide: true
     - id: summary
       title: Professional Summary
       component: CvSection
@@ -66,3 +78,6 @@ templates:
     - id: achievements
       title: Key Achievements
       component: Achievements
+    - id: references
+      title: References
+      component: References

@@ -1,7 +1,7 @@
 <template>
   <section class="mb-4 break-inside-auto">
     <h2 class="text-base font-bold uppercase border-b border-gray-300 mb-1 pb-1">{{ title }}</h2>
-    <div class="prose max-w-none text-xs leading-relaxed" v-html="htmlContent"></div>
+    <div class="prose max-w-none leading-relaxed" :class="fontSize || 'text-xs'" v-html="htmlContent"></div>
   </section>
 </template>
 
@@ -16,6 +16,7 @@ interface CvSectionContent {
 const props = defineProps<{
   title?: string;
   content?: string | CvSectionContent;
+  fontSize?: string;
 }>()
 
 const htmlContent = computed(() => {

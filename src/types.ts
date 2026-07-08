@@ -2,6 +2,7 @@ export interface SectionConfig {
   id: string;
   title: string;
   component: string;
+  fontSize?: string;
   props?: Record<string, unknown>;
 }
 
