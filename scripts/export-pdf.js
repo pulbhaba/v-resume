@@ -7,6 +7,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 async function exportPDF() {
+  const args = process.argv.slice(2);
+  const layout = args[0] || 'classic';
+  const format = args[1] || 'A4';
+  
   const outputDir = path.join(__dirname, '../output');
   if (!fs.existsSync(outputDir)) {
     fs.mkdirSync(outputDir);
@@ -21,7 +25,7 @@ async function exportPDF() {
     let connected = false;
 
     for (const port of ports) {
-      const url = `http://localhost:${port}`;
+      const url = `http://localhost:${port}?layout=${layout}`;
       try {
         console.log(`Trying to connect to ${url}...`);
         await page.goto(url, { waitUntil: 'networkidle', timeout: 5000 });
@@ -41,9 +45,10 @@ async function exportPDF() {
     await page.waitForTimeout(1000);
 
     const pdfPath = path.join(outputDir, 'cv.pdf');
+    console.log(`Exporting PDF with layout "${layout}" and page size "${format}"...`);
     await page.pdf({
       path: pdfPath,
-      format: 'A4',
+      format: format,
       printBackground: true,
       preferCSSPageSize: true,
     });

@@ -50,6 +50,15 @@ const contentMap = computed(() => ({
 
 const config = computed(() => sectionsConfig as unknown as LayoutConfig)
 const availableLayouts = computed(() => Object.keys(config.value.templates))
-const currentLayoutName = ref<string>(config.value.layout || 'classic')
+
+// Check URL query parameters for layout
+const urlParams = new URLSearchParams(window.location.search)
+const queryLayout = urlParams.get('layout')
+const defaultLayout = config.value.layout || 'classic'
+const initialLayout = (queryLayout && availableLayouts.value.includes(queryLayout)) 
+  ? queryLayout 
+  : defaultLayout
+
+const currentLayoutName = ref<string>(initialLayout)
 const currentLayout = computed(() => config.value.templates[currentLayoutName.value])
 </script>
