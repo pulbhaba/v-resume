@@ -12,7 +12,8 @@
 </template>
 
 <script setup lang="ts">
-import ExperienceItemComponent, { type ExperienceItem } from './ExperienceItem.vue'
+import ExperienceItemComponent from './CvExperienceItem.vue'
+import type { ExperienceItem } from '../types'
 
 defineProps<{
   title?: string

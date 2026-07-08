@@ -8,21 +8,18 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { marked } from 'marked'
-
-interface CvSectionContent {
-  text?: string;
-}
+import type { CvSectionData } from '../types'
 
 const props = defineProps<{
   title?: string;
-  content?: string | CvSectionContent;
+  data?: string | CvSectionData;
   fontSize?: string;
 }>()
 
 const htmlContent = computed(() => {
-  const text = typeof props.content === 'object' && props.content !== null && 'text' in props.content 
-    ? props.content.text 
-    : props.content
+  const text = typeof props.data === 'object' && props.data !== null && 'text' in props.data 
+    ? props.data.text 
+    : props.data
   return marked(text?.toString() || '')
 })
 </script>

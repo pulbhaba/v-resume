@@ -31,16 +31,12 @@
 </template>
 
 <script setup lang="ts">
-defineProps({
-  data: {
-    type: Object,
-    required: true
-  },
-  title: String,
-  isWide: {
-    type: Boolean,
-    default: false
-  },
-  fontSize: String
-})
+import type { ContactData } from '../types'
+
+defineProps<{
+  data: ContactData
+  title?: string
+  isWide?: boolean
+  fontSize?: string
+}>()
 </script>

@@ -15,21 +15,24 @@ templates:
       component: CvSection
     - id: experience
       title: Professional Experience
-      component: Experience
+      component: CvExperience
     - id: education
       title: Education
-      component: Education
+      component: CvEducation
     - id: skills
       title: Skills
-      component: Skills
+      component: CvSkills
     - id: achievements
       title: Achievements
-      component: Achievements
+      component: CvAchievements
     - id: references
       title: References
-      component: References
+      component: CvReferences
   professional:
     header:
+      - id: header
+        title: ""
+        component: CvHeader
       - id: summary
         title: Professional Summary
         component: CvSection
@@ -39,20 +42,20 @@ templates:
         component: CvContact
       - id: skills
         title: Skills
-        component: Skills
+        component: CvSkills
     right:
       - id: experience
         title: Professional Experience
-        component: Experience
+        component: CvExperience
       - id: education
         title: Education
-        component: Education
+        component: CvEducation
       - id: achievements
         title: Achievements
-        component: Achievements
+        component: CvAchievements
       - id: references
         title: References
-        component: References
+        component: CvReferences
   ats:
     - id: header
       title: ""
@@ -68,16 +71,16 @@ templates:
       component: CvSection
     - id: experience
       title: Work Experience
-      component: Experience
+      component: CvExperience
     - id: education
       title: Education
-      component: Education
+      component: CvEducation
     - id: skills
       title: Core Competencies
-      component: Skills
+      component: CvSkills
     - id: achievements
       title: Key Achievements
-      component: Achievements
+      component: CvAchievements
     - id: references
       title: References
-      component: References
+      component: CvReferences

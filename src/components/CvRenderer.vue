@@ -6,7 +6,6 @@
       :is="getComponent(section.component)"
       :title="section.title"
       :fontSize="section.fontSize"
-      :content="getContent(section.id)"
       :data="getContent(section.id)"
       v-bind="section.props"
     />
@@ -19,7 +18,6 @@
         :is="getComponent(section.component)"
         :title="section.title"
         :fontSize="section.fontSize"
-        :content="getContent(section.id)"
         :data="getContent(section.id)"
         v-bind="section.props"
       />
@@ -33,7 +31,6 @@
           :is="getComponent(section.component)"
           :title="section.title"
           :fontSize="section.fontSize"
-          :content="getContent(section.id)"
           :data="getContent(section.id)"
           v-bind="section.props"
         />
@@ -45,7 +42,6 @@
           :is="getComponent(section.component)"
           :title="section.title"
           :fontSize="section.fontSize"
-          :content="getContent(section.id)"
           :data="getContent(section.id)"
           v-bind="section.props"
         />
@@ -60,7 +56,6 @@
         :is="getComponent(section.component)"
         :title="section.title"
         :fontSize="section.fontSize"
-        :content="getContent(section.id)"
         :data="getContent(section.id)"
         v-bind="section.props"
       />
@@ -71,14 +66,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import CvSection from './CvSection.vue'
-import Experience from './Experience.vue'
-import Education from './Education.vue'
-import Skills from './Skills.vue'
-import Achievements from './Achievements.vue'
-import References from './References.vue'
+import CvExperience from './CvExperience.vue'
+import CvEducation from './CvEducation.vue'
+import CvSkills from './CvSkills.vue'
+import CvAchievements from './CvAchievements.vue'
+import CvReferences from './CvReferences.vue'
 import CvContact from './CvContact.vue'
 import CvHeader from './CvHeader.vue'
-import type { SectionConfig, TemplateStructure } from '../types'
+import type { SectionConfig, TemplateStructure } from '@/types'
 
 import type { Component } from 'vue'
 
@@ -89,11 +84,11 @@ const props = defineProps<{
 
 const componentMap: Record<string, Component> = {
   CvSection,
-  Experience,
-  Education,
-  Skills,
-  Achievements,
-  References,
+  CvExperience,
+  CvEducation,
+  CvSkills,
+  CvAchievements,
+  CvReferences,
   CvContact,
   CvHeader
 }

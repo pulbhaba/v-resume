@@ -14,15 +14,7 @@
 </template>
 
 <script setup lang="ts">
-interface SkillItem {
-  name: string;
-  level?: string;
-}
-
-interface SkillGroup {
-  category: string;
-  items: (string | SkillItem)[] | string;
-}
+import type { SkillGroup } from '../types'
 
 defineProps<{
   title?: string

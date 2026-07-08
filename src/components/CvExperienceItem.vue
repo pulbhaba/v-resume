@@ -5,7 +5,10 @@
         <span class="text-sm font-bold text-gray-900">{{ item.role }}</span>
         <span class="text-xs text-gray-600">{{ item.company }}</span>
       </div>
-      <span class="text-xs text-gray-500 font-medium">{{ item.period }}</span>
+      <div class="flex flex-col items-end">
+        <span class="text-xs text-gray-500 font-medium">{{ item.period }}</span>
+        <span v-if="item.location" class="text-[10px] text-gray-400 italic">{{ item.location }}</span>
+      </div>
     </div>
     
     <ul v-if="item.responsibilities && item.responsibilities.length" class="list-disc list-outside ml-4 space-y-0.5 mb-2">
@@ -24,13 +27,7 @@
 </template>
 
 <script setup lang="ts">
-export interface ExperienceItem {
-  role: string
-  company: string
-  period: string
-  responsibilities?: string[]
-  technologies?: string[]
-}
+import type { ExperienceItem } from '../types'
 
 defineProps<{
   item: ExperienceItem

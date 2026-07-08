@@ -27,25 +27,25 @@ import CvRenderer from './components/CvRenderer.vue'
 import type { LayoutConfig } from './types'
 
 // Import content
-import headerData from '@data/header.yml'
-import contactData from '@data/contact.yml'
+import header from '@data/header.yml'
+import contact from '@data/contact.yml'
 import sectionsConfig from '@data/sections.yml'
-import summaryYaml from '@data/summary.yml'
-import experienceYaml from '@data/experience.yml'
-import educationYaml from '@data/education.yml'
-import skillsYaml from '@data/skills.yml'
-import achievementsYaml from '@data/achievements.yml'
-import referencesYaml from '@data/references.yml'
+import summary from '@data/summary.yml'
+import experience from '@data/experience.yml'
+import education from '@data/education.yml'
+import skills from '@data/skills.yml'
+import achievements from '@data/achievements.yml'
+import references from '@data/references.yml'
 
 const contentMap = computed(() => ({
-  header: headerData,
-  contact: contactData,
-  summary: summaryYaml,
-  experience: experienceYaml,
-  education: educationYaml,
-  skills: skillsYaml,
-  achievements: achievementsYaml,
-  references: referencesYaml,
+  header,
+  contact,
+  summary,
+  experience,
+  education,
+  skills,
+  achievements,
+  references,
 }))
 
 const config = computed(() => sectionsConfig as unknown as LayoutConfig)

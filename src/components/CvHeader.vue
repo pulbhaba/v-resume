@@ -11,10 +11,9 @@
 </template>
 
 <script setup lang="ts">
-defineProps({
-  data: {
-    type: Object,
-    required: true
-  }
-})
+import type { HeaderData } from '../types'
+
+defineProps<{
+  data: HeaderData
+}>()
 </script>
