@@ -1,12 +1,12 @@
 <template>
   <div class="experience-item break-inside-avoid">
-    <div class="flex justify-between items-baseline flex-wrap mb-1">
-      <div class="flex items-baseline gap-2">
-        <span class="text-sm font-bold text-gray-900">{{ item.role }}</span>
+    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline flex-wrap mb-1">
+      <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
+        <span class="text-sm font-bold text-gray-900 leading-tight">{{ item.role }}</span>
         <span class="text-xs text-gray-600">{{ item.company }}</span>
       </div>
-      <div class="flex flex-col items-end">
-        <span class="text-xs text-gray-500 font-medium">{{ item.period }}</span>
+      <div class="flex flex-row sm:flex-col items-baseline sm:items-end gap-2 sm:gap-0 mt-0.5 sm:mt-0">
+        <span class="text-[10px] sm:text-xs text-gray-500 font-medium whitespace-nowrap">{{ item.period }}</span>
         <span v-if="item.location" class="text-[10px] text-gray-400 italic">{{ item.location }}</span>
       </div>
     </div>

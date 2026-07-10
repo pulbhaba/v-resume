@@ -23,8 +23,8 @@
       />
     </div>
     
-    <div v-if="template.left || template.right" class="grid grid-cols-12 gap-8">
-      <div v-if="template.left" class="col-span-4">
+    <div v-if="template.left || template.right" class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
+      <div v-if="template.left" class="col-span-1 md:col-span-4">
         <component 
           v-for="section in template.left" 
           :key="section.id"
@@ -35,7 +35,7 @@
           v-bind="section.props"
         />
       </div>
-      <div v-if="template.right" :class="template.left ? 'col-span-8 border-l border-gray-200 pl-8' : 'col-span-12'">
+      <div v-if="template.right" :class="template.left ? 'col-span-1 md:col-span-8 md:border-l md:border-gray-200 md:pl-8' : 'col-span-1 md:col-span-12'">
         <component 
           v-for="section in template.right" 
           :key="section.id"

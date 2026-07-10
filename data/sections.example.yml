@@ -43,6 +43,10 @@ templates:
       - id: skills
         title: Skills
         component: CvSkills
+      - id: references
+        title: References
+        component: CvReferences
+        fontSize: text-[10px]
     right:
       - id: experience
         title: Professional Experience
@@ -53,9 +57,7 @@ templates:
       - id: achievements
         title: Achievements
         component: CvAchievements
-      - id: references
-        title: References
-        component: CvReferences
+
   ats:
     - id: header
       title: ""
@@ -84,3 +86,4 @@ templates:
     - id: references
       title: References
       component: CvReferences
+      fontSize: text-[10px]

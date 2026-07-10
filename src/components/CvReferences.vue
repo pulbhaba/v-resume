@@ -6,6 +6,7 @@
         v-for="(item, index) in data"
         :key="index"
         :item="item"
+        :fontSize="fontSize"
       />
     </div>
   </section>
@@ -18,5 +19,6 @@ import type { ReferenceItem } from '../types'
 defineProps<{
   title?: string
   data?: ReferenceItem[]
+  fontSize?: string
 }>()
 </script>

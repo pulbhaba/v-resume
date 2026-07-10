@@ -16,7 +16,7 @@
     </div>
   </section>
   <div v-else class="mb-6 text-gray-700 flex flex-wrap gap-x-8 gap-y-2" :class="fontSize || 'text-sm'">
-    <div v-for="item in data.items" :key="item.label" class="grid grid-cols-[auto_1fr] gap-1 items-start min-w-[calc(50%-1rem)] max-w-full flex-grow">
+    <div v-for="item in data.items" :key="item.label" class="grid grid-cols-[auto_1fr] gap-1 items-start w-full md:min-w-[calc(50%-1rem)] md:max-w-full md:flex-grow">
       <span v-if="item.label" class="font-bold whitespace-nowrap">{{ item.label }}:</span>
       <div class="wrap-break-word">
         <template v-if="Array.isArray(item.value)">

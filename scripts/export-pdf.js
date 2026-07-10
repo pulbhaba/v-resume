@@ -21,7 +21,7 @@ async function exportPDF() {
     const page = await browser.newPage();
     
     // Try ports in common Vite range
-    const ports = [5173, 5174, 5175, 5176];
+    const ports = [4173, 5173, 5174, 5175, 5176];
     let connected = false;
 
     for (const port of ports) {

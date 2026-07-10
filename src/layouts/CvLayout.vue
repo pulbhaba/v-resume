@@ -1,6 +1,6 @@
 <template>
-  <div class="min-h-screen bg-gray-50 py-8 px-4 sm:px-6 lg:px-8 print:p-0 print:bg-white">
-    <div class="cv-container max-w-[210mm] mx-auto bg-white shadow-lg p-[15mm] sm:p-[20mm] print:shadow-none print:p-0 min-h-[297mm]">
+  <div class="min-h-screen bg-gray-50 py-4 sm:py-8 px-0 sm:px-6 lg:px-8 print:p-0 print:bg-white">
+    <div class="cv-container w-full sm:max-w-[210mm] mx-auto bg-white shadow-lg p-[8mm] sm:p-[20mm] print:shadow-none print:p-0 min-h-0 sm:min-h-[297mm]">
       <slot></slot>
     </div>
     
