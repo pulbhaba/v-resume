@@ -11,8 +11,8 @@
       </div>
     </div>
     
-    <ul v-if="item.responsibilities && item.responsibilities.length" class="list-disc list-outside ml-4 space-y-0.5 mb-2">
-      <li v-for="(resp, rIndex) in item.responsibilities" :key="rIndex" class="text-[10px] text-gray-700 leading-snug">
+    <ul v-if="item.accomplishments && item.accomplishments.length" class="list-disc list-outside ml-4 space-y-0.5 mb-2">
+      <li v-for="(resp, rIndex) in item.accomplishments" :key="rIndex" class="text-[10px] text-gray-700 leading-snug">
         {{ resp }}
       </li>
     </ul>

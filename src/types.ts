@@ -23,7 +23,7 @@ export interface ExperienceItem {
   company: string;
   period: string;
   location?: string;
-  responsibilities?: string[];
+  accomplishments?: string[];
   technologies?: string[];
 }
 
@@ -77,6 +77,12 @@ export interface HeaderData {
   title: string;
   photo?: string;
 }
+
+export interface HeaderDataAts {
+  title: string;
+  subtitle: string;
+}
+
 
 export interface CvSectionData {
   text?: string;

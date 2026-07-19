@@ -47,3 +47,7 @@ npm-cache
 # Data files
 data/*
 !data/*.example.*
+*-data/*
+
+# package lock files
+package-lock.json
