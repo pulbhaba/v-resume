@@ -73,6 +73,7 @@ import CvAchievements from './CvAchievements.vue'
 import CvReferences from './CvReferences.vue'
 import CvContact from './CvContact.vue'
 import CvHeader from './CvHeader.vue'
+import CvAtsHeader from './CvAtsHeader.vue'
 import type { SectionConfig, TemplateStructure } from '@/types'
 
 import type { Component } from 'vue'
@@ -90,7 +91,8 @@ const componentMap: Record<string, Component> = {
   CvAchievements,
   CvReferences,
   CvContact,
-  CvHeader
+  CvHeader,
+  CvAtsHeader
 }
 
 const otherRegions = computed(() => {

@@ -54,7 +54,7 @@ const availableLayouts = computed(() => Object.keys(config.value.templates))
 // Check URL query parameters for layout
 const urlParams = new URLSearchParams(window.location.search)
 const queryLayout = urlParams.get('layout')
-const defaultLayout = config.value.layout || 'classic'
+const defaultLayout = config.value.layout || 'ats'
 const initialLayout = (queryLayout && availableLayouts.value.includes(queryLayout)) 
   ? queryLayout 
   : defaultLayout
