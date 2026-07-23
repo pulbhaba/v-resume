@@ -24,6 +24,18 @@ A simple, customizable, and print-ready resume builder built with Vue 3, Vite, a
   - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
   - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
 
+## Prerequisites
+
+- Node.js `22.18.0` or newer in the supported range from `package.json`.
+- `pnpm`. This repo includes a `pnpm-lock.yaml`, so use pnpm to keep installs reproducible.
+- Playwright's Chromium browser binary for PDF export.
+
+If you use Corepack:
+
+```sh
+corepack enable
+```
+
 ## Usage
 
 ### Content and Layout
@@ -49,27 +61,61 @@ ln -sfn profiles/john-doe data
 ## Project Setup
 
 ```sh
-npm install
+pnpm install
+```
+
+Install the browser binary used by the PDF exporter:
+
+```sh
+pnpm exec playwright install chromium
+```
+
+On Linux, Playwright may also need OS packages. If Chromium fails to launch because system libraries are missing, run:
+
+```sh
+pnpm exec playwright install --with-deps chromium
 ```
 
 ### Compile and Hot-Reload for Development
 
 ```sh
-npm run dev
+pnpm dev
 ```
 
 ### Compile and Minify for Production
 
 ```sh
-npm run build
+pnpm build
 ```
 
 ### Export to PDF
 
-Generate a PDF version of your resume:
+The PDF exporter uses Playwright to open the running Vite app and print it to `output/cv.pdf`.
+
+Start the app in one terminal and keep it running:
 
 ```sh
-npm run export:pdf
+pnpm dev
 ```
 
-The exported PDF will be saved in the `output/` directory.
+Then export the PDF from a second terminal:
+
+```sh
+pnpm export:pdf
+```
+
+The script looks for the local app on common Vite ports, including `5173` and `4173`. The exported PDF will be saved in the `output/` directory.
+
+You can pass the layout and page size as arguments:
+
+```sh
+pnpm export:pdf -- classic A4
+pnpm export:pdf -- professional A4
+pnpm export:pdf -- ats Letter
+```
+
+If PDF export fails:
+
+- `Executable doesn't exist` or a Chromium launch error: run `pnpm exec playwright install chromium`.
+- Missing Linux libraries: run `pnpm exec playwright install --with-deps chromium`.
+- `Could not connect to any local dev server ports`: make sure `pnpm dev` is still running in another terminal.
