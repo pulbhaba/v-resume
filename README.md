@@ -75,8 +75,16 @@ pnpm dev
 
 ### Compile and Minify for Production
 
+`pnpm build` runs TypeScript checks first, builds the Vite app, and emits the Node PDF exporter into `dist/scripts/`.
+
 ```sh
 pnpm build
+```
+
+### Type Check
+
+```sh
+pnpm typecheck
 ```
 
 ### Export to PDF
@@ -94,6 +102,8 @@ Then export the PDF from a second terminal:
 ```sh
 pnpm export:pdf
 ```
+
+`pnpm export:pdf` runs `pnpm build` first, then executes the compiled exporter from `dist/scripts/export-pdf.js`.
 
 The script looks for the local app on common Vite ports, including `5173` and `4173`. Each exported PDF will be saved in the `output/` directory using the hyphenated role title from that directory's `header.yml`, such as `output/senior-software-engineer.pdf`.
 

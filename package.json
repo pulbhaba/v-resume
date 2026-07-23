@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc && vite build",
+    "typecheck": "vue-tsc --noEmit && tsc -p tsconfig.node.json --noEmit && tsc -p tsconfig.scripts.json --noEmit",
+    "build:scripts": "tsc -p tsconfig.scripts.json",
+    "build": "pnpm typecheck && vite build && pnpm build:scripts",
     "preview": "vite preview",
     "lint": "eslint . --fix",
-    "export:pdf": "node scripts/export-pdf.js"
+    "export:pdf": "pnpm build && node dist/scripts/export-pdf.js"
   },
   "dependencies": {
     "vue": "^3.5.38"
