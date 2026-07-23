@@ -1,22 +1,42 @@
 import { chromium } from 'playwright';
-import path from 'path';
-import { fileURLToPath } from 'url';
-import fs from 'fs';
+import type { Browser, Page } from 'playwright';
+import fs from 'node:fs';
+import path from 'node:path';
 import { load as loadYaml } from 'js-yaml';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const PROJECT_ROOT = path.resolve(__dirname, '..');
+type CliOptions = {
+  layout: string;
+  format: string;
+  outputDir: string;
+};
+
+type DataDirectory = {
+  name: string;
+  role: string;
+};
+
+type PrintRolePdfOptions = CliOptions & {
+  baseUrl: string;
+  dataDirectory: string;
+  role: string;
+  usedSlugs: Set<string>;
+};
+
+const PROJECT_ROOT = process.cwd();
 const DEFAULT_HOSTS = ['localhost', '127.0.0.1'];
 const DEFAULT_PORTS = [4173, 5173, 5174, 5175, 5176];
-const PAGE_LOAD_OPTIONS = { waitUntil: 'load', timeout: 10000 };
+const PAGE_LOAD_OPTIONS = { waitUntil: 'load', timeout: 10000 } as const;
 
-function parseArgs(args) {
+function getErrorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+function parseArgs(args: string[]): CliOptions {
   const options = {
-    layout: undefined,
-    format: undefined,
-    outputDir: undefined,
-    positional: [],
+    layout: undefined as string | undefined,
+    format: undefined as string | undefined,
+    outputDir: undefined as string | undefined,
+    positional: [] as string[],
   };
 
   for (let index = 0; index < args.length; index += 1) {
@@ -60,11 +80,11 @@ function parseArgs(args) {
     format: options.format || 'A4',
     outputDir: options.outputDir
       ? path.resolve(process.cwd(), options.outputDir)
-      : path.join(__dirname, '../output'),
+      : path.join(PROJECT_ROOT, 'output'),
   };
 }
 
-function readYamlFile(filePath) {
+function readYamlFile(filePath: string): unknown {
   if (!fs.existsSync(filePath)) {
     return undefined;
   }
@@ -72,7 +92,7 @@ function readYamlFile(filePath) {
   return loadYaml(fs.readFileSync(filePath, 'utf8'));
 }
 
-function compareDataDirectoryNames(left, right) {
+function compareDataDirectoryNames(left: string, right: string): number {
   if (left === 'data') {
     return -1;
   }
@@ -84,11 +104,17 @@ function compareDataDirectoryNames(left, right) {
   return left.localeCompare(right);
 }
 
-function getDataDirectoryRole(directoryName) {
+function getDataDirectoryRole(directoryName: string): string {
   const headerPath = path.join(PROJECT_ROOT, directoryName, 'header.yml');
   const header = readYamlFile(headerPath);
 
-  if (!header || typeof header.title !== 'string' || !header.title.trim()) {
+  if (
+    !header
+    || typeof header !== 'object'
+    || !('title' in header)
+    || typeof header.title !== 'string'
+    || !header.title.trim()
+  ) {
     throw new Error(
       `Could not determine a role for ${directoryName}. Expected ${path.relative(
         PROJECT_ROOT,
@@ -100,7 +126,7 @@ function getDataDirectoryRole(directoryName) {
   return header.title.trim();
 }
 
-function getDataDirectories() {
+function getDataDirectories(): DataDirectory[] {
   const directories = fs
     .readdirSync(PROJECT_ROOT, { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && entry.name.endsWith('data'))
@@ -118,7 +144,7 @@ function getDataDirectories() {
   return directories;
 }
 
-function slugifyRole(role) {
+function slugifyRole(role: string): string {
   const slug = role
     .trim()
     .normalize('NFKD')
@@ -131,7 +157,7 @@ function slugifyRole(role) {
   return slug || 'cv';
 }
 
-function getPdfPath(outputDir, role, usedSlugs) {
+function getPdfPath(outputDir: string, role: string, usedSlugs: Set<string>): string {
   const slug = slugifyRole(role);
   let candidate = slug;
   let count = 2;
@@ -145,14 +171,18 @@ function getPdfPath(outputDir, role, usedSlugs) {
   return path.join(outputDir, `${candidate}.pdf`);
 }
 
-function buildUrl(baseUrl, layout, dataDirectory) {
+function buildUrl(baseUrl: string, layout: string, dataDirectory: string): string {
   const url = new URL(baseUrl);
   url.searchParams.set('layout', layout);
   url.searchParams.set('data', dataDirectory);
   return url.toString();
 }
 
-async function findLocalApp(browser, layout, dataDirectory) {
+async function findLocalApp(
+  browser: Browser,
+  layout: string,
+  dataDirectory: string,
+): Promise<{ baseUrl: string; page: Page }> {
   for (const port of DEFAULT_PORTS) {
     for (const host of DEFAULT_HOSTS) {
       const baseUrl = `http://${host}:${port}`;
@@ -165,7 +195,7 @@ async function findLocalApp(browser, layout, dataDirectory) {
         console.log(`Connected to ${baseUrl}`);
         return { baseUrl, page };
       } catch (error) {
-        const message = String(error.message || error).split('\n')[0];
+        const message = getErrorMessage(error).split('\n')[0];
         console.log(`${baseUrl} not available or timed out: ${message}`);
         await page.close().catch(() => {});
       }
@@ -177,7 +207,10 @@ async function findLocalApp(browser, layout, dataDirectory) {
   );
 }
 
-async function printRolePdf(page, { baseUrl, layout, format, outputDir, dataDirectory, role, usedSlugs }) {
+async function printRolePdf(
+  page: Page,
+  { baseUrl, layout, format, outputDir, dataDirectory, role, usedSlugs }: PrintRolePdfOptions,
+): Promise<void> {
   const url = buildUrl(baseUrl, layout, dataDirectory);
   const pdfPath = getPdfPath(outputDir, role, usedSlugs);
 
@@ -198,7 +231,7 @@ async function printRolePdf(page, { baseUrl, layout, format, outputDir, dataDire
   console.log(`PDF exported successfully to ${pdfPath}`);
 }
 
-async function exportPDF() {
+async function exportPDF(): Promise<void> {
   const options = parseArgs(process.argv.slice(2));
   const dataDirectories = getDataDirectories();
 
@@ -206,12 +239,12 @@ async function exportPDF() {
     fs.mkdirSync(options.outputDir, { recursive: true });
   }
 
-  let browser;
+  let browser: Browser | undefined;
 
   try {
     browser = await chromium.launch();
     const { baseUrl, page } = await findLocalApp(browser, options.layout, dataDirectories[0].name);
-    const usedSlugs = new Set();
+    const usedSlugs = new Set<string>();
 
     for (const dataDirectory of dataDirectories) {
       await printRolePdf(page, {
@@ -225,7 +258,7 @@ async function exportPDF() {
       });
     }
   } catch (error) {
-    console.error('Error exporting PDF:', error.message || error);
+    console.error('Error exporting PDF:', getErrorMessage(error));
     process.exit(1);
   } finally {
     if (browser) {
