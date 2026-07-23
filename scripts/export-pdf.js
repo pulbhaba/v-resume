@@ -6,6 +6,7 @@ import { load as loadYaml } from 'js-yaml';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const PROJECT_ROOT = path.resolve(__dirname, '..');
 const DEFAULT_HOSTS = ['localhost', '127.0.0.1'];
 const DEFAULT_PORTS = [4173, 5173, 5174, 5175, 5176];
 const PAGE_LOAD_OPTIONS = { waitUntil: 'load', timeout: 10000 };
@@ -15,8 +16,6 @@ function parseArgs(args) {
     layout: undefined,
     format: undefined,
     outputDir: undefined,
-    roles: [],
-    batchMode: false,
     positional: [],
   };
 
@@ -45,34 +44,16 @@ function parseArgs(args) {
       continue;
     }
 
-    if (arg === '--role' || arg === '-r') {
-      const role = args[index + 1];
-
-      if (role) {
-        options.roles.push(role);
-      }
-
-      index += 1;
-      continue;
-    }
-
-    if (arg === '--roles') {
-      options.batchMode = true;
-      continue;
-    }
-
     options.positional.push(arg);
   }
 
-  if (!options.layout && !options.batchMode && options.positional.length > 0) {
+  if (!options.layout && options.positional.length > 0) {
     options.layout = options.positional.shift();
   }
 
-  if (!options.format && !options.batchMode && options.positional.length > 0) {
+  if (!options.format && options.positional.length > 0) {
     options.format = options.positional.shift();
   }
-
-  options.roles.push(...options.positional);
 
   return {
     layout: options.layout || 'classic',
@@ -80,7 +61,6 @@ function parseArgs(args) {
     outputDir: options.outputDir
       ? path.resolve(process.cwd(), options.outputDir)
       : path.join(__dirname, '../output'),
-    roles: options.roles.map((role) => role.trim()).filter(Boolean),
   };
 }
 
@@ -92,18 +72,50 @@ function readYamlFile(filePath) {
   return loadYaml(fs.readFileSync(filePath, 'utf8'));
 }
 
-function getDefaultRole() {
-  const header =
-    readYamlFile(path.join(__dirname, '../data/header.yml')) ||
-    readYamlFile(path.join(__dirname, '../example-data/header.yml'));
+function compareDataDirectoryNames(left, right) {
+  if (left === 'data') {
+    return -1;
+  }
+
+  if (right === 'data') {
+    return 1;
+  }
+
+  return left.localeCompare(right);
+}
+
+function getDataDirectoryRole(directoryName) {
+  const headerPath = path.join(PROJECT_ROOT, directoryName, 'header.yml');
+  const header = readYamlFile(headerPath);
 
   if (!header || typeof header.title !== 'string' || !header.title.trim()) {
     throw new Error(
-      'Could not determine a default role from data/header.yml or example-data/header.yml. Pass one with --role "Role Name".',
+      `Could not determine a role for ${directoryName}. Expected ${path.relative(
+        PROJECT_ROOT,
+        headerPath,
+      )} to include a non-empty "title".`,
     );
   }
 
   return header.title.trim();
+}
+
+function getDataDirectories() {
+  const directories = fs
+    .readdirSync(PROJECT_ROOT, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && entry.name.endsWith('data'))
+    .map((entry) => entry.name)
+    .sort(compareDataDirectoryNames)
+    .map((directoryName) => ({
+      name: directoryName,
+      role: getDataDirectoryRole(directoryName),
+    }));
+
+  if (directories.length === 0) {
+    throw new Error('Could not find any project-root directories matching "*data".');
+  }
+
+  return directories;
 }
 
 function slugifyRole(role) {
@@ -133,18 +145,18 @@ function getPdfPath(outputDir, role, usedSlugs) {
   return path.join(outputDir, `${candidate}.pdf`);
 }
 
-function buildUrl(baseUrl, layout, role) {
+function buildUrl(baseUrl, layout, dataDirectory) {
   const url = new URL(baseUrl);
   url.searchParams.set('layout', layout);
-  url.searchParams.set('role', role);
+  url.searchParams.set('data', dataDirectory);
   return url.toString();
 }
 
-async function findLocalApp(browser, layout, role) {
+async function findLocalApp(browser, layout, dataDirectory) {
   for (const port of DEFAULT_PORTS) {
     for (const host of DEFAULT_HOSTS) {
       const baseUrl = `http://${host}:${port}`;
-      const url = buildUrl(baseUrl, layout, role);
+      const url = buildUrl(baseUrl, layout, dataDirectory);
       const page = await browser.newPage();
 
       try {
@@ -165,11 +177,11 @@ async function findLocalApp(browser, layout, role) {
   );
 }
 
-async function printRolePdf(page, { baseUrl, layout, format, outputDir, role, usedSlugs }) {
-  const url = buildUrl(baseUrl, layout, role);
+async function printRolePdf(page, { baseUrl, layout, format, outputDir, dataDirectory, role, usedSlugs }) {
+  const url = buildUrl(baseUrl, layout, dataDirectory);
   const pdfPath = getPdfPath(outputDir, role, usedSlugs);
 
-  console.log(`Rendering role "${role}" from ${url}...`);
+  console.log(`Rendering ${dataDirectory} as "${role}" from ${url}...`);
   await page.goto(url, PAGE_LOAD_OPTIONS);
 
   // Wait a bit for any remaining animations
@@ -188,7 +200,7 @@ async function printRolePdf(page, { baseUrl, layout, format, outputDir, role, us
 
 async function exportPDF() {
   const options = parseArgs(process.argv.slice(2));
-  const roles = options.roles.length > 0 ? options.roles : [getDefaultRole()];
+  const dataDirectories = getDataDirectories();
 
   if (!fs.existsSync(options.outputDir)) {
     fs.mkdirSync(options.outputDir, { recursive: true });
@@ -198,16 +210,17 @@ async function exportPDF() {
 
   try {
     browser = await chromium.launch();
-    const { baseUrl, page } = await findLocalApp(browser, options.layout, roles[0]);
+    const { baseUrl, page } = await findLocalApp(browser, options.layout, dataDirectories[0].name);
     const usedSlugs = new Set();
 
-    for (const role of roles) {
+    for (const dataDirectory of dataDirectories) {
       await printRolePdf(page, {
         baseUrl,
         layout: options.layout,
         format: options.format,
         outputDir: options.outputDir,
-        role,
+        dataDirectory: dataDirectory.name,
+        role: dataDirectory.role,
         usedSlugs,
       });
     }
