@@ -8,8 +8,7 @@
     "build": "vue-tsc && vite build",
     "preview": "vite preview",
     "lint": "eslint . --fix",
-    "export:pdf": "node scripts/export-pdf.js",
-    "export:pdf:roles": "node scripts/export-pdf.js --roles"
+    "export:pdf": "node scripts/export-pdf.js"
   },
   "dependencies": {
     "vue": "^3.5.38"
