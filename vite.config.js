@@ -14,14 +14,13 @@ const dataFallbackPlugin = () => {
     resolveId(source) {
       if (source.startsWith('@data/')) {
         const dataDir = fileURLToPath(new URL('./data', import.meta.url))
+        const exampleDir = fileURLToPath(new URL('./example-data', import.meta.url))
         const fileName = source.replace('@data/', '')
         const filePath = path.resolve(dataDir, fileName)
 
         if (!fs.existsSync(filePath)) {
           this.addWatchFile(filePath)
-          const ext = path.extname(fileName)
-          const baseName = fileName.slice(0, -ext.length)
-          const examplePath = path.resolve(dataDir, `${baseName}.example${ext}`)
+          const examplePath = path.resolve(exampleDir, fileName)
           
           if (fs.existsSync(examplePath)) {
             return examplePath
