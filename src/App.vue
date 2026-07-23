@@ -37,8 +37,22 @@ import skills from '@data/skills.yml'
 import achievements from '@data/achievements.yml'
 import references from '@data/references.yml'
 
+const urlParams = new URLSearchParams(window.location.search)
+const queryRole = urlParams.get('role')?.trim()
+
+const headerContent = computed(() => {
+  if (!queryRole) {
+    return header
+  }
+
+  return {
+    ...header,
+    title: queryRole,
+  }
+})
+
 const contentMap = computed(() => ({
-  header,
+  header: headerContent.value,
   contact,
   summary,
   experience,
@@ -52,7 +66,6 @@ const config = computed(() => sectionsConfig as unknown as LayoutConfig)
 const availableLayouts = computed(() => Object.keys(config.value.templates))
 
 // Check URL query parameters for layout
-const urlParams = new URLSearchParams(window.location.search)
 const queryLayout = urlParams.get('layout')
 const defaultLayout = config.value.layout || 'ats'
 const initialLayout = (queryLayout && availableLayouts.value.includes(queryLayout)) 

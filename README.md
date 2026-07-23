@@ -90,7 +90,7 @@ pnpm build
 
 ### Export to PDF
 
-The PDF exporter uses Playwright to open the running Vite app and print it to `output/cv.pdf`.
+The PDF exporter uses Playwright to open the running Vite app and print it to a role-named PDF in `output/`.
 
 Start the app in one terminal and keep it running:
 
@@ -104,14 +104,27 @@ Then export the PDF from a second terminal:
 pnpm export:pdf
 ```
 
-The script looks for the local app on common Vite ports, including `5173` and `4173`. The exported PDF will be saved in the `output/` directory.
+The script looks for the local app on common Vite ports, including `5173` and `4173`. The exported PDF will be saved in the `output/` directory using the hyphenated role title from `data/header.yml`, such as `output/senior-software-engineer.pdf`.
 
-You can pass the layout and page size as arguments:
+You can pass the layout and page size as positional arguments:
 
 ```sh
 pnpm export:pdf -- classic A4
 pnpm export:pdf -- professional A4
 pnpm export:pdf -- ats Letter
+```
+
+You can also override the displayed role title and output filename for a single export:
+
+```sh
+pnpm export:pdf -- --role "Staff Frontend Engineer"
+pnpm export:pdf -- --layout professional --format A4 --role "Engineering Manager"
+```
+
+To generate multiple role-targeted CVs in one run, pass each role name to the batch script:
+
+```sh
+pnpm export:pdf:roles -- "Staff Frontend Engineer" "Engineering Manager" "Technical Lead"
 ```
 
 If PDF export fails:
